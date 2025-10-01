@@ -1,8 +1,6 @@
 
 import TopTenCharts from "@/components/MusicCharts/TopTen";
-import Loader from "@/components/loader/Loader";
 import Search from "@/components/search/Form";
-import MobileSearchBar from "@/components/search/MobileSearchBar";
 // import RightSideBar from "@/components/sidbebar/Sidebar";
 import TrendingSlider from "@/components/slider/trending/Trending";
 import EventsSlider from "@/components/slider/events/Events";
@@ -13,8 +11,7 @@ import { fetchSinglePlaylist } from "@/services/playlist";
 import { fetchTracks } from "@/services/tracks";
 import { Event } from "@/types/Event";
 import { channelDetailsProps } from "@/types/video";
-
-import { BsBell, BsGear, BsPeople, BsSearch } from "react-icons/bs";
+import { BsPeople } from "react-icons/bs";
 import { LiaRecordVinylSolid } from "react-icons/lia";
 import { Track } from "@/types/Track";
 
@@ -42,7 +39,6 @@ export default async function Home() {
     'UCQ2bTOhnT-fttJV7PYXMFcA',
   ];
   // Senegalese French Rapper called Maggie live on BBC on 4/20/2025
-
   const fetchChannels = async () => {
     try {
       const API_KEY = process.env.NEXT_PUBLIC_YOUTUBE_API_KEY
