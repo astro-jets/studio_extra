@@ -12,6 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { useGSAP } from '@gsap/react'
+import { motion } from 'framer-motion'
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, CustomEase);
 
@@ -66,15 +67,28 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               </div>
             ))
           }
-          <Link href={'/podcasts'} className="bg-[#333] w-full min-w-40 mx-4 rounded-lg overflow-hidden">
+          <Link href={'/podcasts'} className="bg-[#00000049] backdrop-blur-2xl w-full min-w-40 mx-4 rounded-lg overflow-hidden">
             <div className="relative flex items-center justify-center h-40">
-              {/* Thumbnail Image */}
-              <FaMicrophoneAlt fontWeight={20} size={60} color="white" />
+              <motion.div
+                animate={{ y: [0, -7, 0] }}
+                transition={{ repeat: Infinity, duration: 1.7, }}
+              >
+                <FaMicrophoneAlt fontWeight={20} size={60} color="white" />
+              </motion.div>
             </div>
-            <div className="p-2">
-              <h3 className="text-sm text-center text-white font-medium">
-                View All Podcasts
-              </h3>
+            <div className="p-2 flex space-x-2 justify-center">
+              {
+                ["View ", "All ", "Podcats"].map((word, index) => (
+                  <motion.div
+                    key={index}
+                    className="text-sm text-center text-white font-medium inline"
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{ repeat: Infinity, duration: 1, delay: index * 0.1 }}
+                  >
+                    {word}
+                  </motion.div>
+                ))
+              }
             </div>
           </Link>
         </div>

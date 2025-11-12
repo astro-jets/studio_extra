@@ -5,7 +5,7 @@ import { useEffect, useState, useContext, useRef } from "react";
 import { FaMicrophone, FaTheaterMasks, FaUsers } from "react-icons/fa"
 import { LiaUserAstronautSolid } from "react-icons/lia"
 import { IoMdHeadset } from "react-icons/io"
-import { BsCart, BsSoundwave, BsPeople } from "react-icons/bs";
+import { BsCart, BsSoundwave, BsPeople, BsHeadphones, BsMusicNoteList } from "react-icons/bs";
 import Player from "../Player/Player";
 import DarkModeSwitcher from "../themeMode/ThemeMode";
 import { useAudioStore } from "@/stores/MusicStore";
@@ -18,6 +18,7 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { useGSAP } from '@gsap/react'
 import { BiCart, BiShoppingBag } from "react-icons/bi";
+import { FiSearch } from "react-icons/fi";
 
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, CustomEase);
@@ -102,36 +103,21 @@ const MobileNav = () => {
                         </div>
                     </div>
                     <ul className="navbar-nav ms-auto space-y-6">
-                        <li className="navbar-item" onClick={() => { setIsMenuOpen(false) }}>
-                            <Link href="/posts" className="flex space-x-2 items-center text-black dark:text-white  py-2 px-4 rounded-lg w-4/5">
-                                <BsPeople size={20} color="white" className="fill-black dark:fill-white" />
-                                <p>Timeline</p>
-                            </Link>
-                        </li>
-                        <li className="navbar-item w-full" onClick={() => { setIsMenuOpen(false) }}>
-                            <Link href="/shop" className="flex space-x-2 items-center text-black dark:text-white  py-2 px-4 rounded-lg w-4/5">
-                                <BiShoppingBag size={20} color="white" className="fill-black dark:fill-white" />
-                                <p className="">Shop</p>
-                            </Link>
-                        </li>
-                        <li className="navbar-item" onClick={() => { setIsMenuOpen(false) }}>
-                            <Link href="/artists" className="flex space-x-2 items-center text-black dark:text-white  py-2 px-4 rounded-lg w-4/5">
-                                <FaUsers size={20} color="white" className="fill-black dark:fill-white" />
-                                <p>Artists</p>
-                            </Link>
-                        </li>
-                        <li className="navbar-item" onClick={() => { setIsMenuOpen(false) }}>
-                            <Link href="/events" className="flex space-x-2 items-center text-black dark:text-white  py-2 px-4 rounded-lg w-4/5">
-                                <FaTheaterMasks size={20} color="white" className="fill-black dark:fill-white" />
-                                <p>Events</p>
-                            </Link>
-                        </li>
-                        <li className="navbar-item" onClick={() => { setIsMenuOpen(false) }}>
-                            <Link href="/podcasts" className="flex space-x-2 items-center text-black dark:text-white  py-2 px-4 rounded-lg w-4/5">
-                                <FaMicrophone size={20} color="white" className="fill-black dark:fill-white" />
-                                <p>Podcasts</p>
-                            </Link>
-                        </li>
+                        {[
+                            { name: "Discover", icon: <FiSearch /> },
+                            { name: "Albums", icon: <BsHeadphones /> },
+                            { name: "Playlists", icon: <BsMusicNoteList /> },
+                            { name: "Artists", icon: <FaUsers /> },
+                            { name: "Events", icon: <FaTheaterMasks /> },
+                            { name: "Podcasts", icon: <FaMicrophone /> }
+                        ].map((item, index) => (
+                            <li key={index} className="navbar-item" onClick={() => { setIsMenuOpen(false) }}>
+                                <Link href={item.name.toLowerCase()} className="flex space-x-2 items-center text-black dark:text-white  py-2 px-4 rounded-lg w-4/5">
+                                    <span className="text-lg">{item.icon}</span>
+                                    <span className="font-medium">{item.name}</span>
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                 </div>
                 {/* } */}

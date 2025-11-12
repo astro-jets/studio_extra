@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { Track } from "@/types/Track";
 
 const TrackActionsCard = ({ track }: { track: Track }) => {
-    const [showtrackCard, setShowtrackCard] = useState(false);
+    const [, setShowtrackCard] = useState(false);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [showErrorModal, setShowErrorModal] = useState(false);
     const [showSuccessModal, setShowSuccessModal] = useState(false);

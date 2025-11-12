@@ -1,10 +1,8 @@
 import EventActionsCard from "@/components/Cards/eventActionsCard";
 import NewEventForm from "@/components/Forms/newEvent";
-import MobileSearchBar from "@/components/search/MobileSearchBar";
 import { fetchEvents } from "@/services/event";
 import { Event } from "@/types/Event";
-import Link from "next/link";
-import { BsEye, BsPencil, BsSearch, BsTrash } from "react-icons/bs";
+import { BsSearch } from "react-icons/bs";
 
 const EventNew = async () => {
     const events: Event[] = await fetchEvents();

@@ -3,7 +3,7 @@ import Event from "@/models/Event";
 import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
-export async function DELETE(req: Request, res: Response) {
+export async function DELETE(req: Request) {
   try {
     await dbConnect();
     const { searchParams } = new URL(req.url);

@@ -1,5 +1,5 @@
 "use server";
-import { axiosInstance } from "@/app/api/tracks";
+import { axiosInstance } from "@/services/instance";
 
 export const fetchEvents = async () => {
   try {

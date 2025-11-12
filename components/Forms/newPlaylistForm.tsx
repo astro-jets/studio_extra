@@ -3,8 +3,8 @@
 
 
 import React, { useState } from 'react'
-import { useRouter } from "next/navigation";
-import { useAudioStore } from '@/app/stores/MusicStore'
+// import { useRouter } from "next/navigation";
+import { useAudioStore } from '@/stores/MusicStore'
 import { BsX, BsPlus, BsArrowDown, BsArrowUp, BsPause, BsPlay, BsSlashCircle, BsTrash } from 'react-icons/bs'
 
 import { Track } from "@/types/Track";
@@ -14,7 +14,7 @@ const NewPlaylistForm = ({ tracks }: { tracks: Track[] }) => {
     const { audio, setAudio, playing, setQueue, setPlaying } = useAudioStore()
     const [playlist, setPlaylist] = useState<Track[]>([]);
     const [title, settitle] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [, setLoading] = useState(false);
     const [showForm, setShowForm] = useState(true);
     const [searchTrackQuery, setsearchTrackQuery] = useState('');
     const [filteredTracks, setFilteredTrack] = useState(tracks);

@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import { NextResponse } from "next/server";
 import Event from "@/models/Event";
 
-export async function GET(req: Request) {
+export async function GET() {
   // Add a new event
   await dbConnect();
   try {

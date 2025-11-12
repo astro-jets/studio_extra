@@ -49,3 +49,5 @@ const AlbumArtSelector = () => {
         </div>
     );
 };
+
+export default AlbumArtSelector;

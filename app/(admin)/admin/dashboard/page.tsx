@@ -1,7 +1,6 @@
 import CardDataStats from "@/components/Cards/DashboardStatsCard";
-import { data } from "framer-motion/client";
 import { BiDollar, BiSolidComment } from "react-icons/bi";
-import { BsBarChart, BsCurrencyDollar, BsPeople, BsSoundwave, BsWindowDesktop } from "react-icons/bs";
+import { BsBarChart, BsPeople, BsSoundwave } from "react-icons/bs";
 
 const Dashboard = () => {
     return (

@@ -1,21 +1,15 @@
 "use client"
 
-
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { BsPlus, BsSoundwave, BsTrash2, BsX, BsXCircle, BsXCircleFill } from "react-icons/bs";
-import { Track } from "@/types/Track";
-import { createTrack } from "@/services/tracks";
-import Search from "../search/Form";
+import { useState } from "react";
+import { BsSoundwave, BsTrash2, BsX, BsXCircle, BsXCircleFill } from "react-icons/bs";
 import { albumArt } from "@/types/albumArt";
 
 
 const NewTrackForm = ({ albums, artists }: { albums: albumArt[], artists: any[] }) => {
     const [showForm, setShowForm] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [successMessage, setSuccessMessage] = useState("");
-    const [errorMessage, setErrorMessage] = useState("");
+    const [, setSuccessMessage] = useState("");
+    const [, setErrorMessage] = useState("");
     const [showAlbumArts, setShowAlbumArts] = useState(false);
     const [showArtists, setShowArtists] = useState(false);
     const [audioFile, setAudioFile] = useState<File>();
@@ -27,8 +21,8 @@ const NewTrackForm = ({ albums, artists }: { albums: albumArt[], artists: any[] 
 
     // Artist selection
     const [selectedartist, setSelectedartist] = useState('');
-    const [searchArtistQuery, setsearchArtistQuery] = useState('');
-    const [filteredArtist, setFilteredArtist] = useState(artists);
+    const [searchArtistQuery,] = useState('');
+    const [filteredArtist,] = useState(artists);
 
     const handleSearchChange = (e: any) => {
         const query = e.target.value;

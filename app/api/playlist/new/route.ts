@@ -1,4 +1,3 @@
-import dbConnect from "@/lib/db";
 import Playlist from "@/models/Playlist";
 import { NextResponse } from "next/server";
 import { join } from "path";

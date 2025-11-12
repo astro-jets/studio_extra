@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/Header/Navbar"
 import ThemeProvider from "@/theme/theme-provider";
 import AdminLayout from "@/components/Layouts/AdminLayout";
 export const metadata: Metadata = {

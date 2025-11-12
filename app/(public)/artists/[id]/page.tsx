@@ -1,10 +1,7 @@
 import { BsMic, BsVinyl } from "react-icons/bs";
 import { FaMapMarker } from "react-icons/fa";
 import Loader from "@/components/loader/Loader";
-import Search from "@/components/search/Form";
 import MobileSearchBar from "@/components/search/MobileSearchBar";
-import RightSideBar from "@/components/sidbebar/Sidebar";
-
 import { BsBell, BsGear } from "react-icons/bs";
 import { Params } from "next/dist/shared/lib/router/utils/route-matcher";
 import { fetchArtist } from "@/services/tracks";

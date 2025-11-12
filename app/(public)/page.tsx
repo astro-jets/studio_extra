@@ -8,25 +8,14 @@ import PodcastSlider from "@/components/slider/podcasts/Podcasts";
 import Slider from "@/components/slider/top/Slider";
 import { fetchEvents } from "@/services/event";
 import { fetchSinglePlaylist } from "@/services/playlist";
-import { fetchTracks } from "@/services/tracks";
 import { Event } from "@/types/Event";
 import { channelDetailsProps } from "@/types/video";
-import { BsPeople } from "react-icons/bs";
 import { LiaRecordVinylSolid } from "react-icons/lia";
 import { Track } from "@/types/Track";
+import { FaSearch } from "react-icons/fa";
+import SliderClosingCard from "@/components/Cards/SliderClosingCard";
+import { fetchTracks } from "@/services/tracks";
 
-const albums = [
-  { id: 1, name: "GNX", albumArt: '/images/albumart/gnx.jpg', artist: "Kendrick Lamar" },
-  { id: 2, name: "Stil stonned ...", albumArt: '/images/albumart/cur.jpg', artist: "Curens$y" },
-  { id: 3, name: "Off Season", albumArt: '/images/albumart/offseason.jpg', artist: "J.Cole" },
-  { id: 4, name: "Free Spirit", albumArt: '/images/albumart/fs.jpg', artist: "Khalid" },
-]
-const artists = [
-  { id: 1, name: "Apollo Brown", albumArt: '/images/users/apollo.jpg' },
-  { id: 2, name: "Anita", albumArt: '/images/posts/x2.jpg', },
-  { id: 3, name: "Sting Chizmo", albumArt: '/images/users/sting.jpg' },
-  { id: 4, name: "Freddy Kruger", albumArt: '/images/posts/x4.jpg', },
-]
 
 export default async function Home() {
   const channelIds = [
@@ -63,11 +52,33 @@ export default async function Home() {
   const playlist = await fetchSinglePlaylist('top 100');
   const events: Event[] = await fetchEvents()
   const tracks: Track[] = await fetchTracks()
+
+  const dummyDiscover = new Array(8).fill(0).map((_, i) => ({
+    id: `d-${i}`,
+    title: `Studio X Mix ${i + 1}`,
+    description: `Mood: Chill • ${10 + i} tracks`,
+    cover: `https://picsum.photos/seed/discover-${i}/400/400`,
+  }));
+
+  const dummyAlbums = new Array(10).fill(0).map((_, i) => ({
+    id: `a-${i}`,
+    title: `Album ${i + 1}`,
+    artist: `Artist ${i + 1}`,
+    cover: `https://picsum.photos/seed/album-${i}/600/600`,
+  }));
+
+  const dummyArtists = new Array(6).fill(0).map((_, i) => ({
+    id: `ar-${i}`,
+    name: `Artist ${i + 1}`,
+    cover: `https://picsum.photos/seed/artist-${i}/300/300`,
+  }));
+
+
   return (
     <>
       {
         events && playlist && tracks &&
-        <div className="flex justify-around h-full w-full overflow-hidden md:py-10">
+        <div className="flex justify-around h-full w-full overflow-hidden md:py-10 pb-20">
           <Search />
 
           <div className="flex flex-col items-center space-y-4 md:space-y-10 w-full h-full  md:w-3/4 ">
@@ -77,6 +88,27 @@ export default async function Home() {
               </div>
             </div>
             <div className="flex flex-col space-y-6 h-full w-full">
+              {/* Discover */}
+              <section>
+                <div className="flex items-center justify-between mb-4 px-4 font-thin">
+                  <h2 className="text-xl ">Discover</h2>
+                  <a className="text-sm text-red-600">See all</a>
+                </div>
+
+                <div className="flex px-2 gap-4 overflow-x-auto pb-2">
+                  {dummyDiscover.map((card) => (
+                    <div key={card.id} className="min-w-[200px] bg-white dark:bg-[#101010d8] backdrop-blur rounded-lg p-3 shadow-sm">
+                      <div className="w-full h-44 rounded-md overflow-hidden mb-3">
+                        <img src={card.cover} alt={card.title} className="w-full h-full object-cover" />
+                      </div>
+                      <h3 className="font-semibold">{card.title}</h3>
+                      <p className="text-sm text-gray-500">{card.description}</p>
+                    </div>
+                  ))}
+                  <SliderClosingCard icon={<FaSearch size={50} />} words={["Discover", "Extra", "Sauce"]} href="/discover" />
+                </div>
+
+              </section>
 
               <div className="w-full md:h-[42vh] flex py-2 flex-col items-start overflow-hidden">
                 <h2 className="text-xl px-4 font-thin tracking-tight text-black dark:text-white">Trending Now</h2>
@@ -86,10 +118,62 @@ export default async function Home() {
               {/* Chart 1: Trending Songs */}
               <TopTenCharts title={playlist.title} tracks={playlist.playlist} />
 
+              {/* New Releases */}
+              <section>
+                <div className="flex items-center justify-between mb-4 px-4">
+                  <h2 className="text-xl font-thin">New Releases</h2>
+                  <a className="text-sm text-red-600">See all</a>
+                </div>
+                <div className="flex gap-4 overflow-x-auto pb-2">
+                  {dummyAlbums.slice(0, 6).map((al) => (
+                    <div key={al.id} className="min-w-[180px] bg-white dark:bg-[#101010d8] backdrop-blur rounded-lg p-3 shadow-sm">
+                      <img src={al.cover} alt={al.title} className="w-full h-40 object-cover rounded-md mb-2" />
+                      <h3 className="text-sm font-semibold">{al.title}</h3>
+                      <p className="text-xs text-gray-500">{al.artist}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Made for You */}
+              <section>
+                <div className="flex items-center justify-between mb-4 px-4">
+                  <h2 className="text-xl font-thin">Made for You</h2>
+                  <a className="text-sm text-red-600">See all</a>
+                </div>
+                <div className="flex gap-4 overflow-x-auto pb-2">
+                  {dummyDiscover.slice(0, 5).map((mix) => (
+                    <div key={mix.id} className="min-w-[180px] bg-white dark:bg-[#101010d8] backdrop-blur rounded-lg p-3 shadow-sm">
+                      <img src={mix.cover} alt={mix.title} className="w-full h-40 object-cover rounded-md mb-2" />
+                      <h3 className="text-sm font-semibold">{mix.title}</h3>
+                      <p className="text-xs text-gray-500">Personalized</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
               {/* Upcoming Events */}
               <div className="flex flex-col h-65 w-full items-start">
                 <EventsSlider events={events} />
               </div>
+
+              {/* Popular Artists */}
+              <section>
+                <div className="flex items-center justify-between mb-4 px-4">
+                  <h2 className="text-xl font-thin">Popular Artists</h2>
+                  <a className="text-sm text-red-600">See all</a>
+                </div>
+                <div className="flex gap-6 overflow-x-auto pb-2">
+                  {dummyArtists.map((artist) => (
+                    <div key={artist.id} className="min-w-[120px] text-center">
+                      <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-2">
+                        <img src={artist.cover} alt={artist.name} className="w-full h-full object-cover" />
+                      </div>
+                      <p className="text-sm font-medium">{artist.name}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
               {/* Chart 2: Top Albums */}
               <div className="px-2 w-full h-full space-y-4">
@@ -98,20 +182,20 @@ export default async function Home() {
                   <h2 className="text-xl font-thin tracking-tight text-black dark:text-white">Top Albums</h2>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {albums.map((album, index) => (
+                  {dummyAlbums.map((album, index) => (
                     <div
                       key={index}
                       className=" shadow-[#222] shadow-4 dark:shadow-1 dark:bg-[#0f0f0fce] bg-[#fff]/30  p-1 rounded-2xl hover:bg-gray-700 text-center"
                     >
-                      <div className="w-full h-30 rounded-2xl overflow-hidden">
+                      <div className="w-full h-50 rounded-2xl overflow-hidden">
                         <img
-                          src={album.albumArt}
+                          src={album.cover}
                           alt="Album Art"
                           className="object-cover w-full h-full"
                         />
                       </div>
-                      <h3 className="text-black dark:text-white font-thin mt-2">{album.name}</h3>
-                      <p className="text-[#222] dark:text-gray-300 text-sm">{album.artist}</p>
+                      <h3 className="text-black dark:text-white font-thin mt-2 text-start">{album.title}</h3>
+                      <p className="text-[#222] dark:text-gray-300 text-sm text-start">{album.artist}</p>
                     </div>
                   ))}
                 </div>
@@ -120,32 +204,6 @@ export default async function Home() {
               {/* Featured Podcasts */}
               <div className="flex flex-col h-70  w-full items-start">
                 <PodcastSlider channels={channels as channelDetailsProps[]} />
-              </div>
-
-              {/* Chart 3: Popular Artists */}
-              <div className="px-2 pb-20 w-full h-full space-y-2">
-                <div className="flex w-full items-center space-x-2">
-                  <BsPeople size={20} className="fill-black dark:fill-white" />
-                  <h2 className="text-xl font-thin tracking-tight text-black dark:text-white">Featured Artists</h2>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  {artists.map((artist, index) => (
-                    <div
-                      key={index}
-                      className="  p-4 rounded-2xl hover:bg-gray-700 text-center" //dark:shadow-[#635b5b] shadow-[#222]  shadow-1
-                    >
-
-                      <div className="w-30 3-40 mx-auto rounded-full overflow-hidden">
-                        <img
-                          src={artist.albumArt}
-                          alt="Artist"
-                          className="object-cover w-full h-full"
-                        />
-                      </div>
-                      <h3 className="text-lg font-medium text-white mt-2">{artist.name}</h3>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
 

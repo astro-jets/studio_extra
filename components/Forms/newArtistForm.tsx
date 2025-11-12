@@ -1,15 +1,13 @@
 "use client"
-import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { BsPlus, BsSoundwave, BsX } from "react-icons/bs";
+import { BsX } from "react-icons/bs";
 
 const initialAsset = {
     name: '', bio: '', path: '',
 }
 const NewArtistForm = () => {
     const [file, setFile] = useState<File>();
-    const [loading, setLoading] = useState(false);
+    const [, setLoading] = useState(false);
     const [showForm, setShowForm] = useState(false);
     const [formData, setFormData] = useState(initialAsset);
 

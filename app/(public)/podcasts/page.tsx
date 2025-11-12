@@ -2,8 +2,7 @@ import Loader from "@/components/loader/Loader";
 import { channelDetailsProps } from "@/types/video";
 import Image from "next/image";
 import Link from "next/link";
-import { BsCalendar } from "react-icons/bs";
-import { FaMicrophoneAlt, FaTheaterMasks } from "react-icons/fa";
+import { FaMicrophoneAlt } from "react-icons/fa";
 
 
 const Podcasts = async () => {

@@ -1,8 +1,7 @@
 "use client"
 
 import Loader from "@/components/loader/Loader";
-import { useRef, useState } from "react";
-import { BsBell, BsGear, BsSearch, } from "react-icons/bs";
+import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";

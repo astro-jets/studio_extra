@@ -1,10 +1,6 @@
-import Loader from "@/components/loader/Loader";
-import { BsBell, BsGear, BsPauseCircle, BsSearch, BsSoundwave, BsTicketDetailed } from "react-icons/bs";
-import { FaCalendar, FaClock, FaTicketAlt } from 'react-icons/fa';
 import { fetchEventById } from '@/services/event';
 // import { Params } from "next/dist/shared/lib/router/utils/route-matcher";
-import { LiaCalendarAlt, LiaClock, LiaMapMarkerSolid, LiaTicketAltSolid } from "react-icons/lia";
-import { BiCreditCardFront, BiEnvelope, BiPhone } from "react-icons/bi";
+import { LiaCalendarAlt, LiaClock } from "react-icons/lia";
 import PayementForm from "@/components/Forms/PaymentFrom";
 
 

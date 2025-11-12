@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { formatNumber } from "@/helpers/helpers";
 import { channelDetailsProps, videosProps } from "@/types/video";
 import Image from "next/image";
-import { BsBell, BsFire } from "react-icons/bs";
+import { BsFire } from "react-icons/bs";
 import { MdOutlineMovie } from "react-icons/md";
 import Reels from "@/components/slider/reels/Reels";
 import { BiCameraMovie } from "react-icons/bi";

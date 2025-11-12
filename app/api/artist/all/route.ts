@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import { NextResponse } from "next/server";
 import Artist from "@/models/Artist";
 
-export async function GET(req: Request) {
+export async function GET() {
   // Add a new artist
   await dbConnect();
   try {

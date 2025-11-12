@@ -1,10 +1,8 @@
 'use client'
 
-import { axiosInstance } from '@/app/api/tracks'
 import { useAudioStore } from '@/stores/MusicStore'
-import { AudioContext } from '@/context/AudioContext'
 import { Track } from '@/types/Track'
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { BsArrowDown, BsArrowUp, BsPause, BsPlay, BsSlashCircle, BsTrash } from 'react-icons/bs'
 
 interface Charts {

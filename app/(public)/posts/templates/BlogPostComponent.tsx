@@ -1,6 +1,5 @@
-import { BiSolidComment } from "react-icons/bi";
 import { BsFire } from "react-icons/bs";
-import { FaCommentAlt, FaFire } from "react-icons/fa";
+import { FaCommentAlt } from "react-icons/fa";
 import { IoMdShare } from "react-icons/io";
 
 interface BlogPostProps {

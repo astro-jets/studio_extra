@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import { NextResponse } from "next/server";
 import Playlist from "@/models/Playlist";
 
-export async function GET(req: Request) {
+export async function GET() {
   // Add a new playlist
   await dbConnect();
   try {

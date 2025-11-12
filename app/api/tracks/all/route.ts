@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import { NextResponse } from "next/server";
 import Song from "@/models/Song";
 
-export async function GET(req: Request) {
+export async function GET() {
   // Add a new track
   await dbConnect();
   try {

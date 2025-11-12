@@ -1,6 +1,5 @@
 "use server";
-import { axiosInstance } from "@/app/api/tracks";
-import { Track } from "@/types/Track";
+import { axiosInstance } from "@/services/instance";
 
 export const fetchAllPlaylists = async () => {
   try {

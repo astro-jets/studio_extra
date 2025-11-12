@@ -1,11 +1,9 @@
 "use client"
 
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BsPlus, BsSoundwave, BsTrash2, BsX, BsXCircle } from "react-icons/bs";
-import { createEvent } from "@/services/event";
+import { BsX } from "react-icons/bs";
 import { FaFileVideo } from "react-icons/fa";
 import SuccessModal from "../Modals/SuccessModal";
 
@@ -17,10 +15,10 @@ const NewEventForm = () => {
     const [imageFile, setImageFile] = useState<File>();
     const [videoFile, setVideoFile] = useState<File>();
     const [showSuccessModal, setShowSuccessModal] = useState(false);
-    const [showErrorModal, setShowErrorModal] = useState(false);
-    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [, setShowErrorModal] = useState(false);
+    // const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [successMessage, setSuccessMessage] = useState("");
-    const [errorMessage, setErrorMessage] = useState("");
+    const [, setErrorMessage] = useState("");
     const router = useRouter();
 
 

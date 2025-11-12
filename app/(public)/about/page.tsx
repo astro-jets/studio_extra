@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
@@ -15,7 +15,7 @@ const AboutUs = () => {
         const sections = gsap.utils.toArray<HTMLDivElement>(".section");
 
         // Animate images and text with advanced effects
-        sections.forEach((section, i) => {
+        sections.forEach((section) => {
             const image = section.querySelector(".image");
             const text = section.querySelector(".text");
 
